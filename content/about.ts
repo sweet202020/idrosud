@@ -1,18 +1,10 @@
 // Replace every placeholder with confirmed company information before publication.
 export const companyHistory = [
-  {
-    id: "origini",
-    chapter: "01",
-    period: "[Anno di fondazione]",
-    title: "Le origini.",
-    story:
-      "[Segnaposto storia: raccontare chi ha fondato IDROSUD, da quale idea è nata e come sono stati mossi i primi passi.]",
-    media: "Foto d’archivio · fondatori e primo punto vendita",
-  },
+ 
   {
     id: "percorso",
     chapter: "02",
-    period: "[Anno della tappa]",
+    period: "Il percorso",
     title: "Il percorso, insieme.",
     story:
       "[Segnaposto storia: descrivere una tappa importante, le persone che l’hanno resa possibile e un ricordo significativo della vita aziendale.]",

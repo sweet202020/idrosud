@@ -3,15 +3,26 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Keep the LAN preview connected to development updates.
-  allowedDevOrigins: ["192.168.1.7", "192.168.1.49", "172.20.96.1"],
+  allowedDevOrigins: [
+    "192.168.0.110",
+    "192.168.1.7",
+    "192.168.1.9",
+    "192.168.1.49",
+    "172.20.96.1",
+  ],
   redirects() {
     return [
+      { source: "/blog/:path*", destination: "/promozioni", permanent: true },
       {
         source: "/consigli-manutenzione-piscina-blog",
-        destination: "/blog",
+        destination: "/promozioni",
         permanent: true,
       },
-      { source: "/approfondimenti", destination: "/blog", permanent: true },
+      {
+        source: "/approfondimenti",
+        destination: "/promozioni",
+        permanent: true,
+      },
       {
         source: "/cookie-policy-ue",
         destination: "/cookie-policy",
@@ -19,7 +30,7 @@ const nextConfig: NextConfig = {
       },
       ...articles.map((article) => ({
         source: `/${article.slug}`,
-        destination: `/blog/${article.slug}`,
+        destination: "/promozioni",
         permanent: true,
       })),
       {

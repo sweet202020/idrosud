@@ -14,6 +14,7 @@ export function ScrollExperience() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const tracked = new Set<HTMLElement>();
     const shown = new Set<HTMLElement>();
+    const entrances = new Map<HTMLElement, Animation>();
     const enabled = () =>
       motionIsEnabled(preference.matches, root.dataset.motion);
     let observer: IntersectionObserver | undefined;
@@ -26,32 +27,62 @@ export function ScrollExperience() {
     const stagger =
       milliseconds(styles.getPropertyValue("--stagger-step")) || 110;
 
+    const duration =
+      milliseconds(styles.getPropertyValue("--reveal-duration")) || 1100;
+    const distance = styles.getPropertyValue("--reveal-distance").trim() || "32px";
+    const easing = styles.getPropertyValue("--reveal-ease").trim() || "ease-out";
+
+    function cancelEntrance(node: HTMLElement) {
+      entrances.get(node)?.cancel();
+      entrances.delete(node);
+    }
+
     function prepareEntrance(node: HTMLElement) {
+      if (entrances.has(node)) return true;
+      if (typeof node.animate !== "function") return false;
       const cards = node.matches(
         ".category-card, .feature-card, .article-card, .product-card, .team-profile",
       );
       const index = node.parentElement
         ? [...node.parentElement.children].indexOf(node)
         : 0;
-      node.style.setProperty(
-        "--reveal-delay",
-        `${cards ? (Math.max(0, index) % 3) * stagger : 0}ms`,
-      );
-      node.classList.add("scroll-reveal-ready");
+      // Streaming content can still be awaiting hydration. Animation effects
+      // change the presentation without touching React's class/style attributes.
+      try {
+        const animation = node.animate(
+          [
+            { opacity: 0, transform: `translate3d(0,${distance},0)` },
+            { opacity: 1, transform: "translate3d(0,0,0)" },
+          ],
+          {
+            duration,
+            delay: cards ? (Math.max(0, index) % 3) * stagger : 0,
+            easing,
+            fill: "both",
+          },
+        );
+        animation.pause();
+        animation.onfinish = () => cancelEntrance(node);
+        entrances.set(node, animation);
+        return true;
+      } catch {
+        return false;
+      }
     }
 
     function reveal(node: HTMLElement, animate = true) {
-      if (!animate || !enabled()) node.classList.remove("scroll-reveal-ready");
+      if (!animate || !enabled()) cancelEntrance(node);
       if (shown.has(node)) return;
       shown.add(node);
       observer?.unobserve(node);
-      node.classList.add("is-revealed");
+      if (animate && enabled()) entrances.get(node)?.play();
     }
 
     function discover() {
       discoveryFrame = 0;
       for (const node of tracked) {
         if (!node.isConnected) {
+          cancelEntrance(node);
           tracked.delete(node);
           shown.delete(node);
         }
@@ -76,8 +107,8 @@ export function ScrollExperience() {
         )
           reveal(node, false);
         else {
-          prepareEntrance(node);
-          observer.observe(node);
+          if (prepareEntrance(node)) observer.observe(node);
+          else reveal(node, false);
         }
       });
       scheduleScroll();
@@ -113,6 +144,7 @@ export function ScrollExperience() {
     function configure() {
       observer?.disconnect();
       root.classList.toggle("scroll-motion-enabled", enabled());
+      if (!enabled()) entrances.forEach((_, node) => cancelEntrance(node));
       observer =
         enabled() && "IntersectionObserver" in window
           ? new IntersectionObserver(
@@ -125,40 +157,35 @@ export function ScrollExperience() {
             )
           : undefined;
       tracked.forEach((node) => {
-        if (!enabled()) {
-          node.classList.remove("scroll-reveal-ready");
-          return;
-        }
-        if (!shown.has(node)) {
-          if (observer) {
-            if (node.getBoundingClientRect().top < window.innerHeight)
-              reveal(node, false);
-            else {
-              prepareEntrance(node);
-              observer.observe(node);
-            }
-          } else reveal(node, false);
-        }
+        if (!enabled() || shown.has(node)) return;
+        if (
+          !observer ||
+          node.getBoundingClientRect().top < window.innerHeight ||
+          node.contains(document.activeElement)
+        ) reveal(node, false);
+        else if (prepareEntrance(node)) observer.observe(node);
+        else reveal(node, false);
       });
       discover();
     }
     function onFocus(event: FocusEvent) {
       if (!(event.target instanceof HTMLElement)) return;
       tracked.forEach((node) => {
-        if (node.contains(event.target as HTMLElement)) {
-          reveal(node, false);
-        }
+        if (node.contains(event.target as HTMLElement)) reveal(node, false);
       });
     }
+    function onPrint() {
+      tracked.forEach((node) => reveal(node, false));
+    }
     configure();
-    // Next.js can stream route content after this shared layout has mounted.
-    // Observe inserted nodes so subsequent sections never miss registration.
+    // Register streamed content too, without changing its server HTML attributes.
     const mutations = new MutationObserver(scheduleDiscovery);
     mutations.observe(document.body, { childList: true, subtree: true });
     preference.addEventListener("change", configure);
     window.addEventListener(motionChangeEvent, configure);
     window.addEventListener("scroll", scheduleScroll, { passive: true });
     window.addEventListener("resize", scheduleDiscovery);
+    window.addEventListener("beforeprint", onPrint);
     document.addEventListener("focusin", onFocus);
     return () => {
       observer?.disconnect();
@@ -169,14 +196,9 @@ export function ScrollExperience() {
       window.removeEventListener(motionChangeEvent, configure);
       window.removeEventListener("scroll", scheduleScroll);
       window.removeEventListener("resize", scheduleDiscovery);
+      window.removeEventListener("beforeprint", onPrint);
       document.removeEventListener("focusin", onFocus);
-      tracked.forEach((node) => {
-        node.classList.remove("scroll-reveal-ready", "is-revealed");
-        node.style.removeProperty("--reveal-delay");
-      });
-      document
-        .querySelectorAll<HTMLElement>("[data-scroll-timeline]")
-        .forEach((node) => node.style.removeProperty("--timeline-progress"));
+      entrances.forEach((_, node) => cancelEntrance(node));
       root.classList.remove("scroll-motion-enabled");
       root.style.removeProperty("--scroll-progress");
       root.style.removeProperty("--scroll-turn");

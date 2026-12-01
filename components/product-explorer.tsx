@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { sectors } from "@/content/site";
+import { sectors, productAnchor } from "@/content/site";
 import { Arrow, Section, SectionHeader } from "./ui";
+
 export function ProductExplorer() {
   return (
     <Section className="explorer-section">
       <SectionHeader
-        label="DAL BISOGNO AL PRODOTTO"
         title="Trova la tua direzione."
       >
         <p>
@@ -22,7 +22,6 @@ export function ProductExplorer() {
             <label
               key={s.slug}
               className="sector-filter"
-              id={`sector-label-${s.slug}`}
             >
               <input
                 className="visually-hidden"
@@ -32,8 +31,8 @@ export function ProductExplorer() {
                 defaultChecked={i === 0}
                 aria-controls={`sector-panel-${s.slug}`}
               />
-              <span className="micro">{s.number}</span>
-              {s.title}
+              <span className="sector-filter-title">{s.title}</span>
+              <span className="sector-filter-short">{s.short}</span>
               <Arrow />
             </label>
           ))}
@@ -47,11 +46,10 @@ export function ProductExplorer() {
               role="region"
               aria-labelledby={`sector-label-${sector.slug}`}
             >
-              <p className="micro">{sector.title}</p>
-              {sector.products.map((p, i) => (
-                <Link href={`/${sector.slug}`} key={p.title}>
-                  <span className="micro">0{i + 1}</span>
-                  <span>{p.title}</span>
+              <p className="micro" id={`sector-label-${sector.slug}`}>{sector.title}</p>
+              {sector.products.map((product) => (
+                <Link href={`/${sector.slug}#${productAnchor(product.title)}`} key={product.title}>
+                  <span>{product.title}</span>
                   <Arrow diagonal />
                 </Link>
               ))}

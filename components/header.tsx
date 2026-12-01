@@ -15,7 +15,7 @@ export function Logo({ onNavigate }: { onNavigate?: () => void }) {
       className="logo"
       onClick={onNavigate}
     >
-      <img width="160" src={logo.src} alt="IDROSUD" className="logo-img" />
+      <img width="160" height={Math.round(160 * logo.height / logo.width)} src={logo.src} alt="IDROSUD" className="logo-img" />
     </Link>
   );
 }
@@ -37,8 +37,7 @@ function SectorNavigation({
           aria-current={pathname === `/${sector.slug}` ? "page" : undefined}
           onClick={onNavigate}
         >
-          <span className="nav-sector-index">{sector.number}</span>
-          <span className="nav-sector-copy">
+                    <span className="nav-sector-copy">
             <span>{sector.title}</span>
             <span className="nav-sector-description">{sector.description}</span>
           </span>
@@ -61,7 +60,8 @@ export function Header() {
   const close = () => setPanel(null);
   const inSector = sectors.some((sector) => pathname === `/${sector.slug}`);
   const isActive = (path: string) =>
-    pathname === path || (path === "/blog" && pathname.startsWith("/blog/"));
+    pathname === path ||
+    (path === "/promozioni" && pathname.startsWith("/promozioni/"));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -120,9 +120,7 @@ export function Header() {
 
   return (
     <>
-      {panel && (
-        <div className="nav-backdrop" aria-hidden="true" onClick={close} />
-      )}
+      <div className="nav-backdrop" hidden={panel === null} aria-hidden="true" onClick={close} />
       <header
         ref={header}
         className="header"
@@ -149,7 +147,7 @@ export function Header() {
             <button
               ref={solutionToggle}
               type="button"
-              className="nav-solutions-toggle"
+              className="nav-solutions-toggle nav-link-featured"
               data-active={inSector}
               aria-expanded={panel === "solutions"}
               aria-controls="solutions-menu"
@@ -170,6 +168,7 @@ export function Header() {
               <span className="nav-plus" aria-hidden="true" />
             </button>
             <Link
+              className="nav-link-featured"
               href="/chi-siamo"
               aria-current={isActive("/chi-siamo") ? "page" : undefined}
               onClick={close}
@@ -177,15 +176,15 @@ export function Header() {
               La nostra storia
             </Link>
             <Link
-              href="/blog"
-              aria-current={isActive("/blog") ? "page" : undefined}
+              href="/promozioni"
+              aria-current={isActive("/promozioni") ? "page" : undefined}
               onClick={close}
             >
-              Blog
+              Promozioni
             </Link>
           </nav>
           <div className="header-contact" onClick={close}>
-            <Button href="/contatti">Parliamone</Button>
+            <Button href="/contatti">Contatti</Button>
           </div>
           <button
             ref={mobileToggle}
@@ -207,6 +206,7 @@ export function Header() {
           id="solutions-menu"
           className="nav-panel nav-solutions-panel"
           hidden={panel !== "solutions"}
+          inert={panel !== "solutions"}
         >
           <div className="nav-panel-heading">
             <span className="micro">UN ELEMENTO. TRE MONDI.</span>
@@ -230,6 +230,7 @@ export function Header() {
           id="mobile-menu"
           className="nav-panel nav-mobile-panel"
           hidden={panel !== "mobile"}
+          inert={panel !== "mobile"}
         >
           <p className="micro nav-mobile-label">ESPLORA IDROSUD</p>
           <nav aria-label="Navigazione mobile">
@@ -237,11 +238,12 @@ export function Header() {
             <div className="nav-mobile-pages">
               {[
                 { href: "/chi-siamo", label: "La nostra storia" },
-                { href: "/blog", label: "Blog" },
-                { href: "/contatti", label: "Parliamone" },
+                { href: "/promozioni", label: "Promozioni" },
+                { href: "/contatti", label: "Contatti" },
               ].map((link) => (
                 <Link
                   key={link.href}
+                  className={link.href === "/chi-siamo" ? "nav-link-featured" : undefined}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
                   onClick={close}

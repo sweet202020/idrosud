@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactLinks } from "@/content/contact-links";
 import type { ReactNode } from "react";
 import { WaterRippleAttachment } from "./water-ripple-section";
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -28,7 +29,6 @@ export function Button({
   const content = (
     <>
       <span>{children}</span>
-      <Arrow diagonal />
     </>
   );
   if (!href)
@@ -45,14 +45,6 @@ export function Button({
     <Link className={`button button--${variant}`} href={href}>
       {content}
     </Link>
-  );
-}
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="eyebrow">
-      <span className="small-dot" />
-      {children}
-    </p>
   );
 }
 export function Section({
@@ -78,31 +70,19 @@ export function Section({
   );
 }
 export function SectionHeader({
-  label,
   title,
   children,
 }: {
-  label: string;
   title: string;
   children?: ReactNode;
 }) {
   return (
     <div className="section-header">
       <div>
-        <Eyebrow>{label}</Eyebrow>
         <h2>{title}</h2>
       </div>
       {children && <div className="section-header-copy">{children}</div>}
     </div>
-  );
-}
-export function Breadcrumbs({ title }: { title: string }) {
-  return (
-    <nav className="breadcrumbs" aria-label="Percorso">
-      <Link href="/">Home</Link>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{title}</span>
-    </nav>
   );
 }
 export function Card({
@@ -166,10 +146,9 @@ export function VideoPlaceholder(
 ) {
   return <MediaContainer {...props} kind="video" />;
 }
-export function CTASection({ waterEffect = false }: { waterEffect?: boolean }) {
+export function CTASection() {
   return (
-    <Section className="cta-section" waterEffect={waterEffect}>
-      <Eyebrow>IL PROSSIMO PASSO, INSIEME</Eyebrow>
+    <Section className="cta-section" waterEffect>
       <div className="cta-row">
         <h2>
           Ogni esigenza.
@@ -180,9 +159,9 @@ export function CTASection({ waterEffect = false }: { waterEffect?: boolean }) {
           <p>
             Un ricambio, un prodotto, un consiglio.
             <br />
-            Partiamo da quello che ti serve.
+            Come possiamo aiutarti?
           </p>
-          <Button href="/contatti">Parliamone</Button>
+          <Button href={contactLinks.whatsapp}>Scrivici su WhatsApp</Button>
         </div>
       </div>
     </Section>

@@ -401,3 +401,53 @@ test("reference ripple engine starts locally, drops waves and respects motion ch
   assert.equal(events.size, 0);
   assert.equal(calls.at(-1)[0], "destroy");
 });
+
+
+test("streamed reveal targets preserve server class and style attributes throughout playback", () => {
+  const h = scrollHarness();
+  const card = new h.Element();
+  card.classes.add("promotion-card");
+  card.style.setProperty("aspect-ratio", "4 / 5");
+  const snapshot = () => ({ classes: [...card.classes], styles: [...card.values] });
+  const serverAttributes = snapshot();
+  h.nodes.push(card);
+  h.insert();
+  h.flush();
+  assert.deepEqual(snapshot(), serverAttributes);
+  assert.ok(card.animations[0].paused);
+  h.intersect(card);
+  assert.deepEqual(snapshot(), serverAttributes);
+  assert.equal(card.animations[0].paused, false);
+  card.animations[0].onfinish();
+  assert.ok(card.animations[0].canceled);
+  assert.deepEqual(snapshot(), serverAttributes);
+  h.cleanup();
+  assert.deepEqual(snapshot(), serverAttributes);
+});
+
+test("unsupported animation APIs leave streamed content visible", () => {
+  const h = scrollHarness();
+  const card = new h.Element();
+  card.animate = undefined;
+  h.nodes.push(card);
+  h.insert();
+  h.flush();
+  assert.equal(card.animations.length, 0);
+  assert.equal(h.observed.size, 0);
+  assert.equal(card.classes.size, 0);
+  assert.equal(card.values.size, 0);
+  h.cleanup();
+});
+
+test("printing cancels entrances so offscreen content remains visible", () => {
+  const h = scrollHarness();
+  const card = new h.Element();
+  h.nodes.push(card);
+  h.insert();
+  h.flush();
+  assert.ok(card.animations[0].paused);
+  h.events.get("beforeprint")();
+  assert.ok(card.animations[0].canceled);
+  assert.equal(h.observed.size, 0);
+  h.cleanup();
+});

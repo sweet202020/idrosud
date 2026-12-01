@@ -53,7 +53,7 @@ export function ContactForm() {
             name="phone"
             autoComplete="tel"
             maxLength={30}
-            placeholder="Facoltativo"
+            placeholder="Il tuo numero di telefono"
           />
         </label>
         <label>
@@ -86,7 +86,7 @@ export function ContactForm() {
         <a href="/privacy-policy">Consulta la Privacy Policy ↗</a>
       </p>
       <Button type="submit" describedBy="form-help">
-        Prepara la bozza email
+        Invia email
       </Button>
       <div aria-live="polite">
         {draft && (

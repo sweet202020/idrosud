@@ -1,15 +1,13 @@
 import {
-  Breadcrumbs,
   Button,
   Card,
-  Eyebrow,
-  ImagePlaceholder,
   Section,
   SectionHeader,
 } from "@/components/ui";
+import { SiteImage } from "@/components/site-image";
+import { sitePhotos, historyPhotos } from "@/content/media";
 import { RevealOnScroll } from "@/components/motion";
 import { companyHistory, teamProfiles } from "@/content/about";
-import { company } from "@/content/site";
 
 export const metadata = {
   alternates: { canonical: "/chi-siamo" },
@@ -29,8 +27,6 @@ export default function About() {
     <>
       <section className="inner-hero about-hero">
         <div className="container">
-          <Breadcrumbs title="Chi siamo" />
-          <Eyebrow>IL LATO UMANO DI IDROSUD</Eyebrow>
           <h1>
             Prima di un nome,
             <br />
@@ -42,14 +38,11 @@ export default function About() {
               spazio le origini di IDROSUD, i ricordi e le persone che ne fanno
               parte.
             </p>
-            <Button href="#la-nostra-storia" variant="text">
+            <Button href="#la-nostra-storia">
               Segui la nostra storia
             </Button>
           </div>
-          <ImagePlaceholder
-            label="Foto di gruppo · le persone di IDROSUD"
-            ratio="wide"
-          />
+          <SiteImage photo={sitePhotos.about} label="Le persone di IDROSUD" ratio="wide" sizes="(max-width: 1600px) 92vw, 1440px" eager />
           <div className="visual-caption">
             <span>LECCE, PUGLIA</span>
             <span>PERSONE · RICORDI · LEGAMI</span>
@@ -58,34 +51,38 @@ export default function About() {
       </section>
       <Section className="about-story">
         <RevealOnScroll className="about-introduction">
-          <Eyebrow>UNA STORIA DA RACCONTARE</Eyebrow>
-          <h2>
-            Ogni percorso
-            <br />
-            ha i suoi <span>protagonisti.</span>
+          <h2 id="about-story-title">
+            Ogni percorso ha i suoi <span>protagonisti.</span>
           </h2>
-          <div className="about-story-copy">
-            <p className="content-placeholder-label">
-              SEGNAPOSTO · RACCONTO AZIENDALE
-            </p>
-            <p>
-              [Inserire il racconto delle origini: l’idea iniziale, le persone
-              che l’hanno condivisa e il loro legame con Lecce.]
-            </p>
-            <p>
-              [Inserire un ricordo autentico o un episodio che esprima il
-              carattere dell’azienda e di chi ci lavora.]
-            </p>
-          </div>
+          <p className="about-story-copy">
+            Una conversazione al banco, un componente da preparare, gli
+            accessori da sistemare. Il lavoro di tutti i giorni nel nostro
+            punto vendita di Lecce.
+          </p>
         </RevealOnScroll>
+        <ul className="about-story-photos" role="list" aria-labelledby="about-story-title">
+          {sitePhotos.aboutStory.map((photo, index, photos) => {
+            const wide = index === 0 || index === photos.length - 1;
+            const mobileSize = index === 0 ? "92vw" : "45vw";
+
+            return (
+              <li key={photo.src}>
+                <SiteImage
+                  photo={photo}
+                  label={photo.alt}
+                  sizes={`(max-width: 700px) ${mobileSize}, ${wide ? "min(61vw, 950px)" : "min(30vw, 470px)"}`}
+                />
+              </li>
+            );
+          })}
+        </ul>
       </Section>
       <Section id="la-nostra-storia" className="history-section">
         <SectionHeader
-          label="LE ORIGINI, IL PERCORSO, OGGI"
           title="Il filo della nostra storia."
         >
           <p>
-            Tre capitoli da completare con date, ricordi e fotografie aziendali.
+            Tre capitoli da completare con ricordi, persone e fotografie aziendali.
           </p>
         </SectionHeader>
         <div className="history-timeline" data-scroll-timeline>
@@ -96,11 +93,9 @@ export default function About() {
             <article className="story-chapter" key={chapter.id}>
               <div className="story-period">
                 <span className="story-dot" aria-hidden="true" />
-                <span className="micro">CAPITOLO {chapter.chapter}</span>
                 <p>{chapter.period}</p>
               </div>
               <div className="story-content">
-                <Eyebrow>{chapter.title}</Eyebrow>
                 <h3>
                   {chapter.id === "origini"
                     ? "Da un’idea, un inizio."
@@ -113,14 +108,13 @@ export default function About() {
                 </p>
                 <p>{chapter.story}</p>
               </div>
-              <ImagePlaceholder label={chapter.media} />
+              <SiteImage photo={historyPhotos[chapter.id]} label={chapter.media} />
             </article>
           ))}
         </div>
       </Section>
       <Section className="team-section">
         <SectionHeader
-          label="LE PERSONE DI IDROSUD"
           title="Un volto, una storia."
         >
           <p>
@@ -131,10 +125,7 @@ export default function About() {
         <div className="team-grid">
           {teamProfiles.map((person, index) => (
             <Card className="team-profile" key={person.id}>
-              <ImagePlaceholder
-                label={`${person.media} · ${index + 1}`}
-                ratio="portrait"
-              />
+              <SiteImage photo={sitePhotos.team[index]} label={person.media} ratio="portrait" sizes="(max-width: 700px) 92vw, 45vw" />
               <div className="team-profile-copy">
                 <p className="content-placeholder-label">
                   SEGNAPOSTO PROFILO {String(index + 1).padStart(2, "0")}
@@ -147,7 +138,6 @@ export default function About() {
           ))}
         </div>
         <RevealOnScroll className="about-manifesto">
-          <span className="micro">UNA VOCE DALL’AZIENDA</span>
           <p className="story-quote">
             [Inserire una frase autentica del fondatore o di una persona del
             team.]
@@ -156,24 +146,6 @@ export default function About() {
             SEGNAPOSTO CITAZIONE · [NOME E RUOLO]
           </p>
         </RevealOnScroll>
-      </Section>
-      <Section className="cta-section" waterEffect>
-        <Eyebrow>CONOSCIAMOCI DI PERSONA</Eyebrow>
-        <div className="cta-row">
-          <h2>
-            Le storie cominciano
-            <br />
-            da un <span>incontro.</span>
-          </h2>
-          <div>
-            <p>
-              Ci trovi a Lecce.
-              <br />
-              {company.address}
-            </p>
-            <Button href="/contatti">Vieni a conoscerci</Button>
-          </div>
-        </div>
       </Section>
     </>
   );

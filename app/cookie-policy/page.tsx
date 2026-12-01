@@ -14,9 +14,8 @@ export default function Cookies() {
         <h2>Tecnologie presenti</h2>
         <p>
           Questa versione del sito non integra strumenti di analisi del
-          traffico, pubblicità, profilazione o contenuti multimediali di terze
-          parti. I font sono serviti localmente e immagini e video sono
-          rappresentati da segnaposto.
+          traffico, pubblicità o profilazione. I font, le fotografie e i video
+          sono serviti localmente.
         </p>
       </section>
       <section>
@@ -41,10 +40,10 @@ export default function Cookies() {
       <section>
         <h2>Collegamenti esterni</h2>
         <p>
-          Aprire una mappa esterna o inviare un messaggio tramite il proprio
-          programma email comporta l’utilizzo del servizio scelto dall’utente.
-          Non vengono caricati incorporamenti della mappa durante la navigazione
-          del sito.
+          Aprire WhatsApp, un profilo social o il programma email comporta
+          l’utilizzo del servizio scelto. La mappa incorporata nella pagina
+          Contatti carica i contenuti di Google Maps quando appare nella pagina.
+          Anche il link «Indicazioni stradali» apre Google Maps.
         </p>
       </section>
       <section className="policy-pending">

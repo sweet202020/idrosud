@@ -1,5 +1,8 @@
-import { Breadcrumbs, Button, Eyebrow, Section } from "@/components/ui";
+import { Arrow, Section } from "@/components/ui";
+import { ContactMap } from "@/components/contact-map";
 import { ContactForm } from "@/components/contact-form";
+import { SiteImage } from "@/components/site-image";
+import { storePhoto } from "@/content/media";
 import { company } from "@/content/site";
 export const metadata = {
   alternates: { canonical: "/contatti" },
@@ -16,66 +19,38 @@ export default function Page() {
   return (
     <>
       <section className="inner-hero contact-hero">
-        <div className="container">
-          <Breadcrumbs title="Contatti" />
-          <Eyebrow>IL DIALOGO È IL PRIMO PASSO</Eyebrow>
-          <h1>
-            Partiamo da
-            <br />
-            quello che ti serve.
-          </h1>
-          <p className="lead">
-            Un ricambio da trovare, un prodotto da scegliere,
-            <br />
-            un’esigenza da capire. Siamo qui.
-          </p>
+        <div className="container contact-hero-layout">
+          <div className="contact-intro">
+            <h1>Come possiamo aiutarti?</h1>
+            <p className="lead">Un ricambio da trovare, un prodotto da scegliere o un consiglio. Raccontaci cosa ti serve.</p>
+          </div>
+          <ContactMap />
+          <div className="contact-details">
+            <div className="contact-channels">
+              <div>
+                <p>Telefono</p>
+                <a href="tel:+390832359673">{company.phone}</a>
+                <a href="tel:+393477290629">{company.mobile}</a>
+              </div>
+              <div>
+                <p>Email</p>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
+              </div>
+            </div>
+            <a className="text-link contact-form-link" href="#scrivici">Vai al modulo <Arrow /></a>
+          </div>
         </div>
       </section>
-      <Section className="contact-section" waterEffect>
+      <Section className="contact-section" id="scrivici">
         <div className="contact-layout">
-          <div className="contact-info">
-            <div>
-              <span className="micro">01 / CHIAMACI</span>
-              <a className="contact-large" href="tel:+390832359673">
-                {company.phone}
-              </a>
-              <a href="tel:+393477290629">Mobile {company.mobile}</a>
-            </div>
-            <div>
-              <span className="micro">02 / SCRIVICI</span>
-              <a className="contact-email" href={`mailto:${company.email}`}>
-                {company.email}
-              </a>
-            </div>
-            <div>
-              <span className="micro">03 / VIENI A TROVARCI</span>
-              <p>
-                {company.address}
-                <br />
-                {company.city}
-              </p>
-              <Button
-                href="https://www.google.com/maps/search/?api=1&query=Idrosud+Viale+Grassi+1D+Lecce"
-                variant="text"
-              >
-                Apri la mappa
-              </Button>
-            </div>
-            <div>
-              <span className="micro">
-                ORARI ESTIVI RIPORTATI SUL SITO ORIGINALE
-              </span>
-              <p>
-                Lunedì – venerdì
-                <br />
-                7:30 – 13:00 / 16:30 – 19:30
-                <br />
-                Sabato 8:30 – 13:00
-              </p>
-              <p className="form-note">
-                Per gli orari aggiornati, chiamaci prima della visita.
-              </p>
-            </div>
+          <div className="contact-visit">
+            <h2>Orari estivi</h2>
+            <dl>
+              <div><dt>Lunedì – venerdì</dt><dd>7:30 – 13:00 / 16:30 – 19:30</dd></div>
+              <div><dt>Sabato</dt><dd>8:30 – 13:00</dd></div>
+            </dl>
+            <p className="form-note">Per gli orari aggiornati, chiamaci prima della visita.</p>
+            <SiteImage photo={storePhoto} label="Punto vendita IDROSUD" sizes="(max-width: 900px) 92vw, 36vw" />
           </div>
           <ContactForm />
         </div>

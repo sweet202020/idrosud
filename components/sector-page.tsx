@@ -1,60 +1,75 @@
-import { type Sector, sectors } from "@/content/site";
+import { SiteImage } from "./site-image";
+import { sectorPhotos, productPhotos } from "@/content/media";
+import { type Sector, sectors, productAnchor } from "@/content/site";
 import {
-  Breadcrumbs,
   Button,
   Card,
-  CTASection,
-  Eyebrow,
-  ImagePlaceholder,
   Section,
   SectionHeader,
 } from "./ui";
 import { CategoryCard } from "./sections";
 import { RevealOnScroll } from "./motion";
 export function SectorPage({ sector }: { sector: Sector }) {
+  const isFiltration = sector.slug === "filtrazione-e-depurazione";
+  const contactHref = isFiltration ? "/contatti#scrivici" : "/contatti";
+
   return (
     <>
-      <section className="inner-hero">
+      <section className={isFiltration ? "inner-hero filtration-hero" : "inner-hero"}>
         <div className="container">
-          <Breadcrumbs title={sector.title} />
-          <Eyebrow>
-            {sector.number} / {sector.title}
-          </Eyebrow>
-          <h1>{sector.tagline}</h1>
-          <div className="inner-intro">
-            <p>{sector.intro}</p>
-            <Button href="/contatti">Chiedi informazioni</Button>
+          <div>
+            <h1>{isFiltration ? sector.title : sector.tagline}</h1>
+            <div className="inner-intro">
+              <p>{sector.intro}</p>
+              {isFiltration ? (
+                <div className="filtration-actions">
+                  <Button href="#sistemi-e-componenti">Esplora le soluzioni</Button>
+                  <Button href={contactHref} variant="text">Chiedi informazioni</Button>
+                </div>
+              ) : (
+                <Button href={contactHref}>Chiedi informazioni</Button>
+              )}
+            </div>
           </div>
-          <ImagePlaceholder label={sector.media} ratio="wide" />
+          <SiteImage
+            photo={sectorPhotos[sector.slug]?.hero}
+            label={sector.media}
+            ratio={isFiltration ? "landscape" : "wide"}
+            sizes={isFiltration ? "(max-width: 850px) 92vw, (max-width: 1600px) 45vw, 690px" : "(max-width: 1600px) 92vw, 1440px"}
+            eager
+          />
         </div>
       </section>
-      <Section>
+      <Section
+        className={isFiltration ? "filtration-products" : undefined}
+        id={isFiltration ? "sistemi-e-componenti" : undefined}
+      >
         <RevealOnScroll>
-          <SectionHeader
-            label="PRODOTTI E SOLUZIONI"
-            title="Quello che ti serve."
-          />
+          <SectionHeader title={isFiltration ? "Sistemi e componenti" : "Quello che ti serve."} />
           <div className="product-grid">
-            {sector.products.map((p, i) => (
-              <Card className="product-card" key={p.title}>
-                <ImagePlaceholder label={p.title} />
-                <div className="product-copy">
-                  <span className="micro">
-                    0{i + 1} / {sector.short}
-                  </span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                  <Button href="/contatti" variant="text">
-                    Parliamone
-                  </Button>
-                </div>
-              </Card>
-            ))}
+            {sector.products.map((product) => {
+              const productPhoto = productPhotos[product.title];
+              const layoutClass = product.title === "Vasche idromassaggio"
+                ? " product-card--spa"
+                : !isFiltration && !productPhoto ? " product-card--text" : "";
+              return (
+                <Card className={`product-card${layoutClass}`} key={product.title} id={productAnchor(product.title)}>
+                  {productPhoto && <SiteImage photo={productPhoto} label={product.title} sizes="(max-width: 700px) 92vw, 45vw" />}
+                  <div className="product-copy">
+                    <h3>{product.title}</h3>
+                    <p>{product.text}</p>
+                    <Button href={contactHref} variant="text">
+                      Chiedi informazioni
+                    </Button>
+                  </div>
+                </Card>
+              );
+            })}
           </div>
         </RevealOnScroll>
       </Section>
-      <Section className="faq-section">
-        <SectionHeader label="FACCIAMO CHIAREZZA" title="Da dove iniziare?" />
+      <Section className={isFiltration ? "faq-section filtration-faq" : "faq-section"}>
+        <SectionHeader title="Da dove iniziare?" />
         <div className="accordion">
           {sector.faqs.map((f) => (
             <details key={f.q}>
@@ -67,10 +82,8 @@ export function SectorPage({ sector }: { sector: Sector }) {
           ))}
         </div>
       </Section>
-      <CTASection />
-      <Section waterEffect>
+      <Section>
         <SectionHeader
-          label="CONTINUA A ESPLORARE"
           title="Le altre soluzioni."
         />
         <div className="category-grid category-grid--two">

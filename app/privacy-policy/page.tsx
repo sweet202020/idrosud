@@ -33,9 +33,10 @@ export default function Privacy() {
         <h2>Navigazione e servizi esterni</h2>
         <p>
           Il sito utilizza font locali e non integra strumenti di analisi o
-          pubblicità. I collegamenti alla mappa e al programma email si attivano
-          su tua iniziativa. L’eventuale trattamento effettuato da tali servizi
-          dipende dai rispettivi fornitori.
+          pubblicità. La mappa nella pagina Contatti carica contenuti di Google
+          Maps. I collegamenti esterni e il programma email si aprono su tua
+          iniziativa. Il trattamento effettuato da tali servizi dipende dai
+          rispettivi fornitori.
         </p>
         <p>
           Per le informazioni sulle tecnologie utilizzate consulta la{" "}

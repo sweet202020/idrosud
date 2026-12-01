@@ -1,4 +1,4 @@
-import { Breadcrumbs, Eyebrow, Section } from "./ui";
+import { Section } from "./ui";
 export function InformationPage({
   title,
   children,
@@ -10,12 +10,10 @@ export function InformationPage({
     <>
       <section className="inner-hero">
         <div className="container">
-          <Breadcrumbs title={title} />
-          <Eyebrow>INFORMAZIONI SUL SITO</Eyebrow>
           <h1>{title}</h1>
         </div>
       </section>
-      <Section className="article-body-section" waterEffect>
+      <Section className="article-body-section">
         <div className="article-body">{children}</div>
       </Section>
     </>

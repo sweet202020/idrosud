@@ -34,8 +34,12 @@ export const sectors = [
         text: "Componenti, scalette, illuminazione e corrimano per la funzionalità della piscina.",
       },
       {
-        title: "Coperture e docce",
+        title: "Coperture e docce piscina",
         text: "Coperture in diversi materiali, docce per esterni e nebulizzatori.",
+      },
+      {
+        title: "Vasche idromassaggio",
+        text: "Uno spazio da dedicare al relax. Raccontaci la tua idea: ti aiutiamo a orientarti tra le soluzioni e le caratteristiche da valutare.",
       },
     ],
     faqs: [
@@ -98,7 +102,7 @@ export const sectors = [
     description:
       "Filtri, sistemi e componenti per il trattamento dell’acqua, a casa e nel lavoro.",
     intro:
-      "Ogni utilizzo dell’acqua ha esigenze diverse. Ti aiutiamo a orientarti tra sistemi di filtrazione e depurazione per usi domestici e professionali, con attenzione alle caratteristiche dell’acqua e dell’impianto.",
+      "Sistemi e componenti per il trattamento dell’acqua, in casa e al lavoro. Ti aiutiamo a scegliere in base all’uso, alle caratteristiche dell’acqua e all’impianto.",
     media: "Sistemi di filtrazione e depurazione acqua",
     products: [
       {
@@ -134,5 +138,14 @@ export type Sector = (typeof sectors)[number];
 export const navigation = [
   { href: "/#soluzioni", label: "Le nostre soluzioni" },
   { href: "/chi-siamo", label: "Chi siamo" },
-  { href: "/blog", label: "Blog" },
+  { href: "/promozioni", label: "Promozioni" },
 ];
+
+export function productAnchor(title: string) {
+  return title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

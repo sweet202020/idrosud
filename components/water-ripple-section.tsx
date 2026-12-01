@@ -86,11 +86,6 @@ function makeTexture(section: HTMLElement) {
     context.lineWidth = 1;
     context.stroke();
   }
-  context.globalAlpha = 0.13;
-  context.fillStyle = token("--ink");
-  context.font = "500 250px Outfit, sans-serif";
-  context.textAlign = "center";
-  context.fillText("IDROSUD", 800, 600);
   context.globalAlpha = 1;
   return canvas.toDataURL("image/png");
 }
@@ -136,8 +131,7 @@ export function initializeWaterRipple(section: HTMLElement, pathname: string) {
       starting = true;
       try {
         const $ = await loadEngine();
-        await document.fonts.ready;
-        if (disposed) return;
+        if (disposed || !visible || !enabled() || document.hidden) return;
         const candidate = $(section!);
         candidate.ripples({
           imageUrl: makeTexture(section!),
