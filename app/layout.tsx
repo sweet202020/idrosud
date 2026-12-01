@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   icons: {
-    icon: { url: "/assets/logo_4.png", type: "image/png" },
+    icon: { url: "/assets/logo.webp", type: "image/webp" },
   },
   title: {
     default: "IDROSUD — Dove c’è acqua, noi ci siamo.",
@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="it">
+    <html lang="it" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#contenuto">
           Vai al contenuto

@@ -44,7 +44,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-word" aria-hidden="true">
-          idrosud.
+          <span>idro</span>sud.
         </div>
         <div className="footer-bottom">
           <span>

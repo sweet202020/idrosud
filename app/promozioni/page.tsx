@@ -24,7 +24,7 @@ export default function PromotionsPage() {
               Consulta l’offerta e chiedici informazioni su caratteristiche,
               disponibilità e condizioni in negozio.
             </p>
-            <Button href="/contatti" variant="outline">
+            <Button href="/contatti">
               Contattaci per informazioni
             </Button>
           </div>

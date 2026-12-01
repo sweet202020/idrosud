@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { company, sectors } from "@/content/site";
 import { Arrow, Button } from "./ui";
-import logo from "../public/assets/logo_4.png";
+import logo from "../public/assets/logo.webp";
 
 export function Logo({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -137,11 +137,7 @@ export function Header() {
         <div className="header-inner">
           <div className="header-brand">
             <Logo onNavigate={close} />
-            <span className="header-brand-caption">
-              Acqua. Tecnologia.
-              <br />
-              Persone.
-            </span>
+            
           </div>
           <nav className="desktop-nav" aria-label="Navigazione principale">
             <button
