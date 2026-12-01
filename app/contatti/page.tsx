@@ -46,10 +46,9 @@ export default function Page() {
           <div className="contact-visit">
             <h2>Orari estivi</h2>
             <dl>
-              <div><dt>Lunedì – venerdì</dt><dd>7:30 – 13:00 / 16:30 – 19:30</dd></div>
-              <div><dt>Sabato</dt><dd>8:30 – 13:00</dd></div>
+              <div><dt>Lunedì – venerdì</dt><dd>7:30 – 13:00 / 15:30 – 18:30</dd></div>
+              <div><dt>Sabato</dt><dd>8:30 – 12:30</dd></div>
             </dl>
-            <p className="form-note">Per gli orari aggiornati, chiamaci prima della visita.</p>
             <SiteImage photo={storePhoto} label="Punto vendita IDROSUD" sizes="(max-width: 900px) 92vw, 36vw" />
           </div>
           <ContactForm />
